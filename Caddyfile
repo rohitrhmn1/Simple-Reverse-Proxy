@@ -1,0 +1,25 @@
+# Caddyfile
+{
+    # Global options
+    auto_https off
+    admin off
+}
+
+# External HTTPS service - needs Host header
+:8000 {
+    reverse_proxy https://httpbin.org  {
+        header_up Host {upstream_hostport}
+    }
+}
+
+# Internal service by IP - no Host header needed
+:8001 {
+    reverse_proxy 192.168.1.101:3000
+}
+
+# External domain with HTTPS - needs Host header
+:8002 {
+    reverse_proxy some.other.domain.com:9000 {
+        header_up Host {upstream_hostport}
+    }
+}
